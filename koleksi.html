@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koleksi - Bonsai Premium</title>
+    <meta name="description" content="Jelajahi koleksi lengkap bonsai premium dengan berbagai jenis dan ukuran. Bonsai berkualitas untuk dekorasi rumah dan kantor.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2d5016;
+            --primary-light: #4a7c2a;
+            --secondary: #8f6b3d;
+            --accent: #a8c686;
+            --light: #f5f7f2;
+            --dark: #1a1f16;
+            --gray: #6b7280;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--light);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-icons a {
+            margin-left: 20px;
+            color: var(--dark);
+            font-size: 18px;
+            position: relative;
+        }
+        
+        .cart-count {
+            background-color: var(--primary);
+            color: var(--light);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Search Form Styles */
+        .search-container {
+            position: relative;
+        }
+        
+        .search-form {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-form input {
+            padding: 8px 12px;
+            border: 1px solid var(--secondary);
+            border-radius: 20px;
+            background: var(--light);
+            width: 200px;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: none; /* Sembunyikan secara default di desktop */
+        }
+        
+        .search-form input:focus {
+            outline: none;
+            border-color: var(--primary);
+            width: 250px; /* Lebar bertambah saat fokus */
+        }
+        
+        .search-form button {
+            background: none;
+            border: none;
+            color: var(--dark);
+            cursor: pointer;
+            padding: 5px;
+            font-size: 16px;
+        }
+        
+        .search-form button:hover {
+            color: var(--primary);
+        }
+        
+        /* Search Results */
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--light);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .search-result-item:hover {
+            background-color: var(--light);
+        }
+        
+        .search-result-item img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        
+        .search-result-info {
+            flex: 1;
+        }
+        
+        .search-result-name {
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 14px;
+        }
+        
+        .search-result-price {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .no-results {
+            padding: 15px;
+            text-align: center;
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(74, 122, 42, 0.8), rgba(45, 80, 22, 0.6)), url('https://cdn.pixabay.com/photo/2016/11/29/07/30/adult-1868109_1280.jpg');
+            background-size: 500px;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: var(--light);
+        }
+        
+        .page-header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        .breadcrumb li {
+            margin: 0 10px;
+            font-size: 14px;
+            color: var(--light);
+        }
+        
+        .breadcrumb li a {
+            color: var(--light);
+            text-decoration: none;
+        }
+        
+        .breadcrumb li:not(:last-child)::after {
+            content: ">";
+            margin-left: 10px;
+        }
+        
+        /* Collection Section */
+        .collection-section {
+            padding: 80px 0;
+        }
+        
+        .collection-filters {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: none;
+            border: 1px solid var(--secondary);
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 4px;
+            color: var(--dark);
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        .sort-options select {
+            padding: 8px 15px;
+            border: 1px solid var(--secondary);
+            background-color: var(--light);
+            border-radius: 4px;
+        }
+        
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 5px 10px;
+            font-size: 12px;
+            z-index: 2;
+            border-radius: 4px;
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .product-price {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .product-price .old-price {
+            text-decoration: line-through;
+            color: var(--gray);
+            font-weight: normal;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        
+        .product-sizes {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .size-option {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gray);
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+        
+        .size-option.selected,
+        .size-option:hover {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            border-radius: 4px;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        
+        .pagination a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--secondary);
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+        
+        .pagination a.active,
+        .pagination a:hover {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+
+        /* Search Results Section */
+        .search-results-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .search-results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .search-results-header h2 {
+            color: var(--primary);
+            font-size: 24px;
+        }
+        
+        .clear-search {
+            background: none;
+            border: 1px solid var(--secondary);
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+        
+        .clear-search:hover {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-radius: 50%;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            width: 20px;
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--light);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .collection-filters {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                justify-content: center;
+            }
+            
+            .collection-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            /* Tampilkan input pencarian di mobile */
+            .search-form input {
+                display: block;
+                width: 150px;
+            }
+            
+            .search-form input:focus {
+                width: 180px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .collection-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">BONSAI</a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="koleksi.html" class="active">Koleksi</a></li>
+                    <li><a href="tentang.html">Tentang Kami</a></li>
+                </ul>
+                
+                <div class="nav-icons">
+                    <!-- Form pencarian baru -->
+                    <div class="search-container">
+                        <form class="search-form" id="searchForm">
+                            <input type="text" placeholder="Cari bonsai..." id="searchInput">
+                            <button type="submit"><i class="fas fa-search"></i></button>
+                        </form>
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+                    <a href="#"><i class="fas fa-user"></i></a>
+                    <a href="keranjang.html" class="cart-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <div class="mobile-menu" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 id="pageTitle">KOLEKSI BONSAI</h1>
+            <ul class="breadcrumb">
+                <li><a href="index.html">Beranda</a></li>
+                <li>Koleksi</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Koleksi Section -->
+    <section class="collection-section">
+        <div class="container">
+            <!-- Search Results Section (akan ditampilkan jika ada pencarian) -->
+            <div class="search-results-section" id="searchResultsSection" style="display: none;">
+                <div class="search-results-header">
+                    <h2 id="searchResultsTitle">Hasil Pencarian</h2>
+                    <button class="clear-search" id="clearSearch">Hapus Pencarian</button>
+                </div>
+            </div>
+
+            <div class="collection-filters">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">Semua</button>
+                    <button class="filter-btn" data-filter="hias">Bonsai Hias</button>
+                    <button class="filter-btn" data-filter="outdoor">Bonsai Outdoor</button>
+                    <button class="filter-btn" data-filter="besar">Bonsai Besar</button>
+                    <button class="filter-btn" data-filter="premium">Edisi Premium</button>
+                </div>
+                
+                <div class="sort-options">
+                    <select id="sortProducts">
+                        <option value="default">Urutkan</option>
+                        <option value="price-low">Harga: Rendah ke Tinggi</option>
+                        <option value="price-high">Harga: Tinggi ke Rendah</option>
+                        <option value="name">Nama A-Z</option>
+                        <option value="newest">Terbaru</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="collection-grid" id="collectionGrid">
+                <!-- Produk akan dimuat via JavaScript -->
+            </div>
+            
+            <div class="pagination">
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#"><i class="fas fa-chevron-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BONSAI</h3>
+                    <p>Bonsai premium dengan desain estetik. Tanaman bonsai berkualitas untuk dekorasi ruang Anda.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>BELANJA</h3>
+                    <ul class="footer-links">
+                        <li><a href="koleksi.html">Semua Produk</a></li>
+                        <li><a href="koleksi.html">Koleksi Terbaru</a></li>
+                        <li><a href="koleksi.html">Bonsai Kecil</a></li>
+                        <li><a href="koleksi.html">Bonsai Besar</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>BANTUAN</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Perawatan Bonsai</a></li>
+                        <li><a href="#">Pengiriman</a></li>
+                        <li><a href="#">Pengembalian</a></li>
+                        <li><a href="tentang.html">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Tentang Kami</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Banyumas, Jawa Tengah, Indonesia</p>
+                        <p><i class="fas fa-phone"></i> +6285877063488</p>
+                        <p><i class="fas fa-envelope"></i> bonsai@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 BONSAI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data produk bonsai lengkap
+        const products = [
+            {
+                id: 1,
+                name: "Bonsai Anting Putri",
+                price: 450000,
+                category: "hias",
+                image: "https://cdn.pixabay.com/photo/2021/03/22/11/40/bonsai-6114255_1280.jpg",
+                description: "Bonsai dengan daun kecil dan bentuk yang elegan, cocok untuk dekorasi indoor.",
+                featured: true,
+                badge: "Terlaris"
+            },
+            {
+                id: 2,
+                name: "Bonsai Serut",
+                price: 650000,
+                category: "outdoor", 
+                image: "https://cdn.pixabay.com/photo/2017/04/07/14/46/bonsai-2211102_1280.jpg",
+                description: "Bonsai dengan batang bertekstur unik dan daun rimbun, ideal untuk taman.",
+                featured: true,
+                badge: null
+            },
+            {
+                id: 3,
+                name: "Bonsai Beringin", 
+                price: 850000,
+                category: "besar",
+                image: "https://cdn.pixabay.com/photo/2022/03/23/15/38/bonsai-7087427_1280.jpg",
+                description: "Bonsai klasik dengan akar udara yang menawan, simbol umur panjang.",
+                featured: true,
+                badge: "Premium"
+            },
+            {
+                id: 4,
+                name: "Bonsai Juniper",
+                price: 550000,
+                category: "hias",
+                image: "https://cdn.pixabay.com/photo/2016/02/06/19/59/bonsai-1183558_1280.jpg",
+                description: "Bonsai dengan daun jarum dan bentuk artistik yang menarik.",
+                featured: false,
+                badge: "Bestseller"
+            },
+            {
+                id: 5,
+                name: "Bonsai Maple Jepang",
+                price: 750000,
+                category: "outdoor",
+                image: "https://cdn.pixabay.com/photo/2018/02/02/15/44/bonsai-3125715_1280.jpg",
+                description: "Bonsai dengan daun merah yang indah, terutama di musim gugur.",
+                featured: false,
+                badge: null
+            },
+            {
+                id: 6,
+                name: "Bonsai Pinus",
+                price: 680000,
+                category: "besar",
+                image: "https://cdn.pixabay.com/photo/2019/11/18/08/21/bonsai-4634225_1280.jpg",
+                description: "Bonsai dengan karakter kuat dan bentuk yang kokoh.",
+                featured: false,
+                badge: null
+            },
+            {
+                id: 7,
+                name: "Bonsai Azalea",
+                price: 950000,
+                originalPrice: 1200000,
+                category: "premium",
+                image: "https://cdn.pixabay.com/photo/2016/02/04/20/38/bonsai-1179872_1280.jpg",
+                description: "Bonsai dengan bunga warna-warni yang menakjubkan, edisi terbatas.",
+                featured: false,
+                badge: "Edisi Premium"
+            },
+            {
+                id: 8,
+                name: "Bonsai Fukien Tea",
+                price: 520000,
+                category: "hias",
+                image: "https://cdn.pixabay.com/photo/2023/02/10/17/04/tree-7781325_1280.jpg",
+                description: "Bonsai dengan daun kecil mengilap dan bunga putih yang cantik.",
+                featured: false,
+                badge: null
+            }
+        ];
+
+        // Format harga
+        function formatPrice(price) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(price);
+        }
+
+        // Render semua produk
+        function renderAllProducts(productsToRender = products) {
+            const container = document.getElementById('collectionGrid');
+            if (!container) return;
+
+            if (productsToRender.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                        <i class="fas fa-search" style="font-size: 48px; color: var(--accent); margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--primary); margin-bottom: 10px;">Tidak ada produk ditemukan</h3>
+                        <p style="color: var(--gray);">Coba gunakan kata kunci lain atau jelajahi koleksi lengkap kami.</p>
+                        <button class="btn" style="margin-top: 20px;" onclick="clearSearch()">LIHAT SEMUA BONSAI</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = productsToRender.map(product => {
+                let priceHTML = `<p class="product-price">${formatPrice(product.price)}</p>`;
+                if (product.originalPrice) {
+                    priceHTML = `<p class="product-price"><span class="old-price">${formatPrice(product.originalPrice)}</span> ${formatPrice(product.price)}</p>`;
+                }
+
+                let badgeHTML = '';
+                if (product.badge) {
+                    badgeHTML = `<div class="product-badge">${product.badge}</div>`;
+                }
+
+                return `
+                    <div class="product-card" data-category="${product.category}">
+                        ${badgeHTML}
+                        <img src="${product.image}" alt="${product.name}" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-title">${product.name}</h3>
+                            ${priceHTML}
+                            <div class="product-sizes">
+                                <div class="size-option">S</div>
+                                <div class="size-option">M</div>
+                                <div class="size-option selected">L</div>
+                                <div class="size-option">XL</div>
+                            </div>
+                            <button class="btn add-to-cart" data-id="${product.id}">Tambah ke Keranjang</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            setupSizeSelection();
+            setupAddToCart();
+        }
+
+        // Setup filter
+        function setupFilters() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    filterProducts(filter);
+                });
+            });
+
+            // Setup sort
+            const sortSelect = document.getElementById('sortProducts');
+            if (sortSelect) {
+                sortSelect.addEventListener('change', function() {
+                    sortProducts(this.value);
+                });
+            }
+        }
+
+        // Filter produk
+        function filterProducts(filter) {
+            const productCards = document.querySelectorAll('.product-card');
+            
+            productCards.forEach(card => {
+                if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Sort produk
+        function sortProducts(sortBy) {
+            let sortedProducts = [...products];
+            
+            switch(sortBy) {
+                case 'price-low':
+                    sortedProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sortedProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name':
+                    sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+                case 'newest':
+                    sortedProducts.sort((a, b) => b.id - a.id);
+                    break;
+                default:
+                    sortedProducts.sort((a, b) => a.id - b.id);
+            }
+            
+            renderAllProducts(sortedProducts);
+        }
+
+        // Setup size selection
+        function setupSizeSelection() {
+            document.querySelectorAll('.size-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const parent = this.closest('.product-sizes');
+                    parent.querySelectorAll('.size-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                });
+            });
+        }
+
+        // Setup add to cart
+        function setupAddToCart() {
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const product = products.find(p => p.id === productId);
+                    
+                    if (product) {
+                        let cart = JSON.parse(localStorage.getItem('bonsaiCart')) || [];
+                        const existingItem = cart.find(item => item.id === productId);
+                        
+                        if (existingItem) {
+                            existingItem.quantity += 1;
+                        } else {
+                            cart.push({
+                                id: product.id,
+                                name: product.name,
+                                price: product.price,
+                                quantity: 1,
+                                size: 'L'
+                            });
+                        }
+                        
+                        localStorage.setItem('bonsaiCart', JSON.stringify(cart));
+                        updateCartCount();
+                        alert(`${product.name} telah ditambahkan ke keranjang!`);
+                    }
+                });
+            });
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('bonsaiCart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            document.querySelectorAll('.cart-count').forEach(count => {
+                count.textContent = totalItems;
+            });
+        }
+
+        // Fungsi pencarian produk
+        function setupSearch() {
+            const searchForm = document.getElementById('searchForm');
+            const searchInput = document.getElementById('searchInput');
+            const searchResults = document.getElementById('searchResults');
+            
+            if (!searchForm || !searchInput || !searchResults) return;
+            
+            // Toggle tampilan input pencarian di desktop
+            const searchIcon = searchForm.querySelector('button');
+            searchIcon.addEventListener('click', function(e) {
+                if (window.innerWidth > 768) {
+                    e.preventDefault();
+                    searchInput.style.display = searchInput.style.display === 'block' ? 'none' : 'block';
+                    if (searchInput.style.display === 'block') {
+                        searchInput.focus();
+                    } else {
+                        searchResults.style.display = 'none';
+                    }
+                }
+            });
+            
+            // Handle input pencarian
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.trim();
+                
+                if (searchTerm.length === 0) {
+                    searchResults.style.display = 'none';
+                    return;
+                }
+                
+                // Filter produk berdasarkan kata kunci
+                const filteredProducts = products.filter(product => 
+                    product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    product.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    product.category.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+                
+                // Tampilkan hasil pencarian
+                displaySearchResults(filteredProducts, searchTerm);
+            });
+            
+            // Handle submit form
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const searchTerm = searchInput.value.trim();
+                
+                if (searchTerm) {
+                    // Filter produk berdasarkan kata kunci
+                    const filteredProducts = products.filter(product => 
+                        product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                        product.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                        product.category.toLowerCase().includes(searchTerm.toLowerCase())
+                    );
+                    
+                    // Tampilkan hasil pencarian di halaman
+                    displaySearchResultsOnPage(filteredProducts, searchTerm);
+                    
+                    // Sembunyikan dropdown hasil pencarian
+                    searchResults.style.display = 'none';
+                    searchInput.value = '';
+                    if (window.innerWidth > 768) {
+                        searchInput.style.display = 'none';
+                    }
+                }
+            });
+            
+            // Sembunyikan hasil pencarian saat klik di luar
+            document.addEventListener('click', function(e) {
+                if (!searchForm.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+        }
+        
+        // Tampilkan hasil pencarian di dropdown
+        function displaySearchResults(filteredProducts, searchTerm) {
+            const searchResults = document.getElementById('searchResults');
+            
+            if (filteredProducts.length === 0) {
+                searchResults.innerHTML = `<div class="no-results">Tidak ada hasil untuk "${searchTerm}"</div>`;
+            } else {
+                searchResults.innerHTML = filteredProducts.map(product => `
+                    <div class="search-result-item" data-id="${product.id}">
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="search-result-info">
+                            <div class="search-result-name">${product.name}</div>
+                            <div class="search-result-price">${formatPrice(product.price)}</div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                // Tambahkan event listener untuk item hasil pencarian
+                document.querySelectorAll('.search-result-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        const productId = parseInt(this.getAttribute('data-id'));
+                        const product = products.find(p => p.id === productId);
+                        
+                        if (product) {
+                            // Tampilkan produk yang dipilih
+                            displaySearchResultsOnPage([product], product.name);
+                            searchResults.style.display = 'none';
+                            searchInput.value = '';
+                            if (window.innerWidth > 768) {
+                                searchInput.style.display = 'none';
+                            }
+                        }
+                    });
+                });
+            }
+            
+            searchResults.style.display = 'block';
+        }
+
+        // Tampilkan hasil pencarian di halaman
+        function displaySearchResultsOnPage(filteredProducts, searchTerm) {
+            const searchResultsSection = document.getElementById('searchResultsSection');
+            const searchResultsTitle = document.getElementById('searchResultsTitle');
+            const pageTitle = document.getElementById('pageTitle');
+            
+            if (filteredProducts.length === 0) {
+                searchResultsTitle.textContent = `Tidak ada hasil untuk "${searchTerm}"`;
+                pageTitle.textContent = `Pencarian: "${searchTerm}"`;
+            } else {
+                searchResultsTitle.textContent = `Hasil pencarian untuk "${searchTerm}" (${filteredProducts.length} produk)`;
+                pageTitle.textContent = `Pencarian: "${searchTerm}"`;
+            }
+            
+            searchResultsSection.style.display = 'block';
+            renderAllProducts(filteredProducts);
+            
+            // Sembunyikan filter dan pagination saat menampilkan hasil pencarian
+            document.querySelector('.collection-filters').style.display = 'none';
+            document.querySelector('.pagination').style.display = 'none';
+        }
+
+        // Hapus pencarian dan tampilkan semua produk
+        function clearSearch() {
+            const searchResultsSection = document.getElementById('searchResultsSection');
+            const pageTitle = document.getElementById('pageTitle');
+            
+            searchResultsSection.style.display = 'none';
+            pageTitle.textContent = 'KOLEKSI BONSAI';
+            
+            // Tampilkan kembali filter dan pagination
+            document.querySelector('.collection-filters').style.display = 'flex';
+            document.querySelector('.pagination').style.display = 'flex';
+            
+            renderAllProducts();
+        }
+
+        // Proses parameter URL untuk pencarian
+        function processURLSearch() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const searchTerm = urlParams.get('search');
+            
+            if (searchTerm) {
+                // Filter produk berdasarkan kata kunci dari URL
+                const filteredProducts = products.filter(product => 
+                    product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    product.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    product.category.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+                
+                // Tampilkan hasil pencarian
+                displaySearchResultsOnPage(filteredProducts, searchTerm);
+            }
+        }
+
+        // Mobile menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (mobileMenuToggle) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+                });
+            }
+
+            // Initialize
+            renderAllProducts();
+            setupFilters();
+            updateCartCount();
+            setupSearch();
+            processURLSearch();
+
+            // Setup clear search button
+            const clearSearchBtn = document.getElementById('clearSearch');
+            if (clearSearchBtn) {
+                clearSearchBtn.addEventListener('click', clearSearch);
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            const navLinks = document.querySelector('.nav-links');
+            if (window.innerWidth > 768) {
+                navLinks.style.display = 'flex';
+            } else {
+                navLinks.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
